@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Matura z biologiem – Układ odpornościowy</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3fdf6;
+    }
+    .slide {
+      display: none;
+      padding: 40px;
+      height: 100vh;
+      box-sizing: border-box;
+    }
+    .slide.active {
+      display: block;
+    }
+    .nav {
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 0 10px;
+      background: #5cb85c;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4cae4c;
+    }
+    .logo {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: #4caf50;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="slides">
+  <div class="slide active">
+    <h1>Układ odpornościowy</h1>
+    <p>Prezentacja maturalna z biologii</p>
+    <div class="logo">Matura z biologiem</div>
+  </div>
+
+  <div class="slide">
+    <h2>1. Czym jest układ odpornościowy?</h2>
+    <p>To system komórek i narządów chroniących organizm przed patogenami.</p>
+    <div class="logo">Matura z biologiem</div>
+  </div>
+
+  <div class="slide">
+    <h2>2. Główne elementy układu</h2>
+    <ul>
+      <li>Leukocyty (białe krwinki)</li>
+      <li>Węzły chłonne</li>
+      <li>Szpik kostny</li>
+      <li>Śledziona</li>
+    </ul>
+    <div class="logo">Matura z biologiem</div>
+  </div>
+
+  <div class="slide">
+    <h2>3. Rodzaje odporności</h2>
+    <ul>
+      <li>Wrodzona (nieswoista)</li>
+      <li>Nabyta (swoista)</li>
+    </ul>
+    <div class="logo">Matura z biologiem</div>
+  </div>
+
+  <!-- Można dodać kolejne slajdy tak samo -->
+</div>
+
+<div class="nav">
+  <button onclick="prevSlide()">Poprzedni</button>
+  <button onclick="nextSlide()">Następny</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll(".slide");
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+    });
+  }
+
+  function nextSlide() {
+    if (current < slides.length - 1) current++;
+    showSlide(current);
+  }
+
+  function prevSlide() {
+    if (current > 0) current--;
+    showSlide(current);
+  }
+</script>
+
+</body>
+</html>
